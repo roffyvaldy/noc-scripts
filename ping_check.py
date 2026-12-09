@@ -12,7 +12,7 @@ def ping(ip):
 with open("hosts.txt") as f:
     for line in f:
         ip = line.strip()
-        if not ip:
+        if not ip or ip.startswith('#'):
             continue
         status = "UP" if ping(ip) else "DOWN"
         print(f"{ip}  {status}")
