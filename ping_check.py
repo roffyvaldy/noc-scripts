@@ -16,7 +16,6 @@ with open("hosts.txt") as f:
         ip = line.strip()
         if not ip or ip.startswith('#'):
             continue
-        status = "UP" if ping(ip) else "DOWN"
         if ping(ip):
             status = "UP"
             up += 1
